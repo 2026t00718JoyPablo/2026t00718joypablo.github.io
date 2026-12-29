@@ -1,0 +1,1470 @@
+/* =====================================================
+ style.css - My Student Portfolio
+ Change the colors in the COLORS box below. Every part
+ of the page (including the gradients) uses these colors,
+ so you only need to edit them once.
+ ===================================================== */
+/* ============ 1. COLORS AND GRADIENTS (edit these!) ============ */
+:root {
+  /* ---- Colors - Mena Joy Pink + Blue Only, No Green ---- */
+  --dark: #1B2A52;
+  --second: #2E6FBF;
+  --gradient-end: #5AB0FF;
+  --accent: #FF5A8A;
+  --accent-light: #FFB3D9;
+  --accent-tint: #BFDFFF;
+  --accent-lightest: #FFF0F6;
+  --accent-dark: #C2185B;
+  --bg: #F0F7FF;
+  --bg-end: #FFE6F0;
+  --panel: #FFFFFF;
+  --soft-box: #F0F7FF;
+  --text: #1E2A3A;
+  --muted: #6B7A8F;
+
+  /* ---- Gradients - Pink + Blue Only ---- */
+  --gradient-dark: linear-gradient(135deg, var(--dark) 0%, var(--second) 30%, var(--gradient-end) 60%, var(--accent) 85%, var(--dark) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent), var(--accent-light));
+  --gradient-line: linear-gradient(90deg, var(--accent), var(--accent-light), var(--gradient-end), var(--accent));
+  --gradient-ring: linear-gradient(135deg, var(--accent), var(--accent-light), var(--gradient-end), var(--accent));
+  --gradient-accent-end: linear-gradient(135deg, var(--accent), var(--accent-light), var(--gradient-end), var(--accent));
+}
+/* ============ 2. BASICS ============ */
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+html {
+ scroll-behavior: smooth;
+ -webkit-text-size-adjust: 100%;
+}
+body {
+ font-family: Arial, Helvetica, sans-serif;
+ background-color: var(--bg);
+ background-image: linear-gradient(180deg, var(--bg), var(--bg-end));
+ color: var(--text);
+ line-height: 1.6;
+}
+img {
+ max-width: 100%;
+}
+/* ---- Animations ---- */ /* A gradient that slowly slides back and forth */
+@keyframes gradientMove {
+ 0% { background-position: 0% 50%; }
+ 50% { background-position: 100% 50%; }
+ 100% { background-position: 0% 50%; }
+}
+/* A gradient that keeps moving in one direction (for lines and text) */
+@keyframes gradientSlide {
+ from { background-position: 0% 50%; }
+ to { background-position: 200% 50%; }
+}
+/* Soft colored lights that float around */
+@keyframes floatGlow {
+ from { transform: translate(0, 0) scale(1); }
+ to { transform: translate(40px, 30px) scale(1.25); }
+}
+/* Text sliding up when the page opens */
+@keyframes fadeUp {
+ from { opacity: 0; transform: translateY(25px); }
+ to { opacity: 1; transform: translateY(0); }
+}
+/* "glow-box": a box with soft floating lights inside (header, footer, dark boxes) */
+.glow-box {
+ position: relative;
+ overflow: hidden;
+}
+.glow-box::before,
+.glow-box::after {
+ content: "";
+ position: absolute;
+ border-radius: 50%;
+ filter: blur(60px);
+ pointer-events: none;
+ animation: floatGlow 10s ease-in-out infinite alternate;
+}
+.glow-box::before {
+ width: 240px;
+ height: 240px;
+ top: -100px;
+ right: -50px;
+ background: var(--accent);
+ opacity: 0.3;
+}
+.glow-box::after {
+ width: 260px;
+ height: 260px;
+ bottom: -130px;
+ left: -70px;
+ background: var(--accent-light);
+ opacity: 0.18;
+ animation-delay: -5s;
+}
+.glow-box > * {
+ position: relative;
+ z-index: 1;
+}
+/* ============ 3. FIXED HEADER AND MENU ============ */ .fixed-header {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ z-index: 1000;
+ box-shadow: 0 3px 14px rgba(0,0,0,0.22);
+}
+header {
+ background: var(--gradient-dark);
+ background-size: 300% 300%;
+ animation: gradientMove 16s ease infinite;
+ color: white;
+ text-align: center;
+ padding: 12px 20px;
+}
+/* The title has a shiny gradient that moves */
+header h1 {
+ display: inline-block;
+ font-size: 25px;
+ letter-spacing: 1px;
+ color: white;
+ background: linear-gradient(90deg, #ffffff, var(--accent-light), #ffffff);
+ background-size: 200% auto;
+ -webkit-background-clip: text;
+ background-clip: text;
+ -webkit-text-fill-color: transparent;
+ animation: gradientSlide 6s linear infinite;
+}
+/* Small lines on both sides of the subtitle */
+header p {
+ color: #d5dfeb;
+ font-size: 13px;
+}
+header p::before,
+header p::after {
+ content: "";
+ display: inline-block;
+ width: 28px;
+ height: 2px;
+ margin: 0 10px;
+ vertical-align: middle;
+ background: var(--gradient-line);
+ border-radius: 2px;
+}
+nav {
+ background: var(--second);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 10px;
+ padding: 8px 10px;
+}
+nav a {
+ color: white;
+ text-decoration: none;
+ padding: 8px 18px;
+ border-radius: 25px;
+ font-size: 14px;
+ font-weight: bold;
+ transition: 0.3s;
+} nav a:hover,
+nav a.active {
+ background: var(--gradient-accent);
+ color: var(--dark);
+}
+/* Moving gradient line (also used in the footer) */
+.accent-bar {
+ height: 4px;
+ background: var(--gradient-line);
+ background-size: 300% 100%;
+ animation: gradientSlide 6s linear infinite;
+}
+/* ============ 4. BANNER ============ */
+/* ============ BANNER FIX - Show Full Photo, No Cut ============ */
+.banner {
+  position: relative;
+  height: 620px;
+  background: var(--gradient-dark);
+  background-size: 300% 300%;
+  animation: gradientMove 14s ease infinite;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* PHOTO SLIDER - NOW BELOW THE TEXT, NOT BEHIND IT */
+.banner-slider {
+  order: 1;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.banner-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #1B2A52;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.banner-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* OVERLAY TURNED OFF - so photo is clear, no fog, no blurry lights */
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+.banner-overlay::before,
+.banner-overlay::after {
+  display: none;
+}
+
+/* TEXT + BUTTON - NOW ON TOP, IN THE WHITE OVAL AREA */
+.banner-content {
+  order: 0;
+  position: relative;
+  z-index: 3;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 30px 20px 10px;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+.banner-content h2 {
+  color: white;
+  font-size: clamp(26px, 6vw, 38px);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.banner-content p {
+  color: #E6EDF7;
+  font-size: clamp(14px, 3.4vw, 16px);
+  margin-bottom: 18px;
+}
+
+.banner-button {
+  display: inline-block;
+  background: var(--gradient-accent);
+  color: white;
+  text-decoration: none;
+  text-shadow: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+  transition: 0.3s;
+}
+
+.banner-button:hover {
+  background: white;
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+/* ARROWS + DOTS - AT THE VERY BOTTOM */
+.banner-controls {
+  order: 2;
+  position: relative;
+  z-index: 3;
+  padding: 12px 0 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: var(--gradient-dark);
+}
+
+.banner-arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 50%;
+  background: rgba(16,36,62,0.55);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.banner-arrow:hover {
+  background: var(--accent);
+  color: var(--dark);
+}
+
+.banner-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.banner-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.banner-dot.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* ============ 5. GENERAL LAYOUT ============ */
+main {
+ max-width: 1100px;
+ width: 90%;
+ margin: 40px auto;
+}
+/* When a menu link is used, the section stops just below the fixed header */
+.section {
+ margin-bottom: 35px;
+ scroll-margin-top: calc(var(--header-height, 110px) + 12px);
+}
+.section-title {
+ color: var(--dark);
+ font-size: 26px;
+ margin-bottom: 22px;
+ padding-left: 12px;
+ border-left: 5px solid var(--accent);
+ border-image: linear-gradient(to bottom, var(--accent), var(--accent-light)) 1;
+}
+.section-description {
+ color: var(--muted);
+ margin-top: -12px;
+ margin-bottom: 22px; }
+.spaced {
+ margin-top: 35px;
+}
+.content-card {
+ background: white;
+ padding: 30px;
+ border-radius: 16px;
+ box-shadow: 0 6px 20px rgba(16,36,62,0.08);
+}
+/* ============ 6. ABOUT ============ */
+.about-container {
+ position: relative;
+ overflow: hidden;
+ background: white;
+ padding: 36px 32px 32px;
+ border-radius: 16px;
+ box-shadow: 0 6px 20px rgba(16,36,62,0.1);
+}
+/* Moving gradient line on top of the card */
+.about-container::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 5px;
+ background: var(--gradient-line);
+ background-size: 300% 100%;
+ animation: gradientSlide 6s linear infinite;
+}
+.about-profile {
+ display: flex;
+ align-items: center;
+ gap: 40px;
+}
+/* The photo has a moving gradient ring */
+.profile-image {
+ width: 250px;
+ height: 250px;
+ min-width: 250px;
+ object-fit: cover;
+ border-radius: 50%;
+ border: 7px solid transparent;
+ background: var(--gradient-ring) border-box;
+ background-size: 300% 300%;
+ animation: gradientMove 8s ease infinite;
+ box-shadow: 0 5px 18px rgba(16,36,62,0.2);
+}
+.about-info {
+ flex: 1;
+}
+.small-heading {
+ color: var(--accent);
+ font-size: 14px;
+ font-weight: bold;
+ text-transform: uppercase;
+ letter-spacing: 2px;
+} .about-info h2 {
+ color: var(--dark);
+ font-size: 30px;
+ margin: 5px 0 12px;
+}
+.about-info p {
+ color: #536477;
+ font-size: 15px;
+ line-height: 1.8;
+}
+.profile-tag {
+ display: inline-block;
+ margin-top: 16px;
+ padding: 8px 18px;
+ background: var(--accent-tint);
+ color: var(--accent-dark);
+ border-radius: 20px;
+ font-size: 13px;
+ font-weight: bold;
+}
+.profile-quote {
+ margin-top: 22px;
+ padding: 15px 20px;
+ background: var(--accent-lightest);
+ border-left: 4px solid var(--accent);
+ border-radius: 6px;
+ color: #34445b;
+ font-size: 15px;
+ font-style: italic;
+}
+.profile-quote strong {
+ display: block;
+ color: var(--accent-dark);
+ font-size: 13px;
+ margin-top: 7px;
+ font-style: normal;
+}
+/* Course, year level, interests */
+.info-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 16px;
+ margin-top: 32px;
+}
+.info-card {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ padding: 20px;
+ min-height: 105px;
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-left: 4px solid var(--accent);
+ border-radius: 12px;
+ transition: 0.3s;
+}
+.info-card:hover {
+ transform: translateY(-4px);
+ background: var(--accent-lightest);
+ box-shadow: 0 6px 16px rgba(16,36,62,0.1);
+} .info-icon {
+ width: 48px;
+ height: 48px;
+ min-width: 48px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: var(--accent-tint);
+ border-radius: 12px;
+ font-size: 24px;
+}
+.info-card h3 {
+ color: var(--dark);
+ font-size: 15px;
+ margin-bottom: 3px;
+}
+.info-card p {
+ color: var(--muted);
+ font-size: 13px;
+ line-height: 1.4;
+}
+/* ============ 7. ACADEMICS ============ */
+/* Goal box (moving gradient + floating lights) */
+.journey-box {
+ background: var(--gradient-dark);
+ background-size: 300% 300%;
+ animation: gradientMove 12s ease infinite;
+ color: white;
+ padding: 25px;
+ margin-top: 22px;
+ border-left: 5px solid var(--accent);
+ border-radius: 12px;
+}
+.journey-box h3 {
+ color: var(--accent-light);
+ margin-bottom: 8px;
+}
+.journey-box h4 {
+ color: white;
+ font-size: 16px;
+ margin-top: 18px;
+ margin-bottom: 8px;
+}
+/* Ordered list (1, 2, 3...) */
+.steps-list {
+ padding-left: 24px;
+}
+.steps-list li {
+ margin-bottom: 8px;
+ padding-left: 6px;
+}
+.steps-list li::marker {
+ color: var(--accent-light);
+ font-weight: bold;
+}
+/* Table */ .table-wrap {
+ overflow-x: auto;
+ border: 1px solid #e2e8f0;
+ border-radius: 12px;
+ box-shadow: 0 4px 14px rgba(16,36,62,0.07);
+}
+.toolkit-table {
+ width: 100%;
+ border-collapse: collapse;
+}
+.toolkit-table th {
+ background: var(--gradient-dark);
+ color: white;
+ text-align: left;
+ font-size: 14px;
+ padding: 13px 16px;
+}
+.toolkit-table td {
+ padding: 12px 16px;
+ font-size: 14px;
+ border-bottom: 1px solid #e2e8f0;
+}
+/* The tool name stays on one line */
+.toolkit-table td:first-child {
+ font-weight: bold;
+ color: var(--dark);
+ white-space: nowrap;
+}
+.toolkit-table tbody tr:nth-child(even) {
+ background: var(--accent-lightest);
+}
+.toolkit-table tbody tr:hover {
+ background: var(--accent-tint);
+}
+.toolkit-table tbody tr:last-child td {
+ border-bottom: none;
+}
+/* Small labels in the table */
+.badge {
+ display: inline-block;
+ padding: 4px 12px;
+ border-radius: 20px;
+ background: var(--gradient-accent);
+ color: var(--dark);
+ font-size: 12px;
+ font-weight: bold;
+ white-space: nowrap;
+}
+.badge-soft {
+ background: var(--panel);
+ color: var(--second);
+ border: 1px solid #d5dfeb;
+}
+/* Skills */
+.skills-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 25px 35px; }
+.skill-item h3 {
+ color: var(--dark);
+ font-size: 15px;
+ margin-bottom: 8px;
+}
+.skill-bar {
+ width: 100%;
+ height: 12px;
+ background: #e5eaf0;
+ border-radius: 20px;
+ overflow: hidden;
+}
+/* The bar has a gradient that keeps sliding */
+.skill-progress {
+ height: 100%;
+ background: linear-gradient(90deg, var(--dark), var(--accent), var(--accent-light), var(--accent), var(--dark));
+ background-size: 200% 100%;
+ border-radius: 20px;
+ animation: gradientMove 4s linear infinite;
+}
+/* Unordered list (bullets) */
+.learning-list {
+ columns: 2;
+ column-gap: 40px;
+ padding: 20px 24px 12px 44px;
+ background: var(--panel);
+ border-left: 4px solid var(--accent);
+ border-radius: 12px;
+}
+.learning-list li {
+ margin-bottom: 8px;
+ break-inside: avoid;
+}
+.learning-list li::marker {
+ color: var(--accent);
+ font-size: 18px;
+}
+/* Hobbies (list shown as round chips) */
+.interest-list {
+ list-style: none;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 12px;
+ margin-top: 18px;
+}
+.interest {
+ background: var(--panel);
+ color: var(--second);
+ border: 1px solid #d5dfeb;
+ padding: 10px 18px;
+ border-radius: 25px;
+ font-weight: bold;
+ font-size: 14px;
+ transition: 0.3s;
+}
+.interest:hover {
+ background: var(--gradient-accent);
+ color: var(--dark); transform: translateY(-3px);
+}
+/* ============ 8. FUN FACTS (many flipping cards) ============ */
+.fun-facts-box {
+ background: var(--gradient-dark);
+ background-size: 300% 300%;
+ animation: gradientMove 12s ease infinite;
+ padding: 35px 25px;
+ border-radius: 16px;
+ text-align: center;
+ color: white;
+}
+.fun-facts-box h3 {
+ color: var(--accent-light);
+ font-size: 24px;
+ margin-bottom: 6px;
+}
+.fun-intro {
+ color: #d5dfeb;
+ font-size: 15px;
+ margin-bottom: 24px;
+}
+/* The cards sit in a grid: 3 columns, then 2 on phones */
+.fact-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 18px;
+ max-width: 860px;
+ margin: 0 auto 26px;
+}
+.flip-card {
+ height: 190px;
+ perspective: 1000px; /* gives the 3D look */
+ cursor: pointer;
+ outline: none;
+ -webkit-tap-highlight-color: transparent;
+}
+.flip-inner {
+ position: relative;
+ width: 100%;
+ height: 100%;
+ border-radius: 16px;
+ transition: transform 0.8s;
+ transform-style: preserve-3d;
+}
+/* This class is added by JavaScript to flip a card */
+.flip-card.flipped .flip-inner {
+ transform: rotateY(180deg);
+}
+.flip-card:focus-visible .flip-inner {
+ box-shadow: 0 0 0 3px var(--accent-light);
+}
+.flip-front,
+.flip-back {
+ position: absolute;
+ inset: 0;
+ display: flex;
+ flex-direction: column; align-items: center;
+ justify-content: center;
+ padding: 16px;
+ border-radius: 16px;
+ backface-visibility: hidden;
+ -webkit-backface-visibility: hidden;
+}
+.flip-front {
+ background: rgba(255,255,255,0.1);
+ border: 2px solid rgba(255,255,255,0.35);
+ transition: background 0.3s;
+}
+.flip-card:hover .flip-front {
+ background: rgba(255,255,255,0.18);
+}
+.fact-emoji {
+ font-size: 40px;
+ line-height: 1.2;
+ margin-bottom: 6px;
+}
+.flip-front h4 {
+ font-size: 16px;
+ color: white;
+}
+.flip-front small {
+ margin-top: 8px;
+ color: var(--accent-light);
+ font-size: 11px;
+ letter-spacing: 1px;
+ text-transform: uppercase;
+}
+.flip-back {
+ background: var(--gradient-accent);
+ color: var(--dark);
+ transform: rotateY(180deg);
+ font-size: 15px;
+ font-weight: bold;
+ line-height: 1.5;
+ box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.fun-buttons {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+ gap: 12px;
+}
+.fun-button {
+ background: var(--gradient-accent);
+ color: var(--dark);
+ border: 2px solid transparent;
+ padding: 11px 28px;
+ border-radius: 30px;
+ font-weight: bold;
+ font-size: 15px;
+ cursor: pointer;
+ transition: 0.3s;
+}
+.fun-button:hover {
+ background: white;
+ transform: translateY(-3px); }
+.fun-button-outline {
+ background: transparent;
+ color: white;
+ border-color: rgba(255,255,255,0.6);
+}
+.fun-button-outline:hover {
+ background: rgba(255,255,255,0.15);
+ color: white;
+}
+/* ============ 9. ACHIEVEMENTS ============ */
+/* Quick numbers strip */
+.achievement-stats {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ background: var(--gradient-dark);
+ background-size: 300% 300%;
+ animation: gradientMove 14s ease infinite;
+ border-radius: 16px;
+ padding: 22px 10px;
+ margin-bottom: 26px;
+ text-align: center;
+}
+.stat {
+ padding: 4px 10px;
+ border-right: 1px solid rgba(255,255,255,0.18);
+}
+.stat:last-child {
+ border-right: none;
+}
+.stat-number {
+ display: block;
+ color: var(--accent-light);
+ font-size: 34px;
+ font-weight: bold;
+ line-height: 1.1;
+}
+.stat-label {
+ display: block;
+ margin-top: 4px;
+ color: #d5dfeb;
+ font-size: 13px;
+}
+/* Achievement cards: 3 columns, 2 on tablets, 1 on phones */
+.achievement-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 22px;
+}
+.achievement-card {
+ position: relative;
+ overflow: hidden;
+ background: white;
+ border: 1px solid #e2e8f0;
+ border-radius: 16px;
+ padding: 28px 22px 22px;
+ text-align: left; display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ transition: 0.3s;
+}
+/* Moving gradient line on top of each card */
+.achievement-card::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 5px;
+ background: var(--gradient-line);
+ background-size: 300% 100%;
+ animation: gradientSlide 6s linear infinite;
+}
+.achievement-card:hover {
+ transform: translateY(-6px);
+ box-shadow: 0 10px 22px rgba(16,36,62,0.14);
+ border-color: var(--accent);
+}
+.achievement-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ width: 100%;
+ margin-bottom: 14px;
+}
+.achievement-icon {
+ width: 60px;
+ height: 60px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: var(--gradient-accent);
+ border-radius: 50%;
+ font-size: 28px;
+ box-shadow: 0 4px 10px rgba(16,36,62,0.15);
+}
+.achievement-year {
+ padding: 5px 14px;
+ background: var(--panel);
+ color: var(--second);
+ border-radius: 20px;
+ font-size: 13px;
+ font-weight: bold;
+}
+.achievement-tag {
+ display: inline-block;
+ margin-bottom: 10px;
+ padding: 4px 10px;
+ background: var(--accent-tint);
+  color: var(--accent-dark);
+ border-radius: 6px;
+ font-size: 11px;
+ font-weight: bold;
+ letter-spacing: 1px;
+ text-transform: uppercase;
+}
+.achievement-card h3 {
+ color: var(--dark); font-size: 18px;
+ margin-bottom: 8px;
+}
+.achievement-card p {
+ color: var(--muted);
+ font-size: 14px;
+}
+/* ============ 10. CONTACT ============ */
+.contact-intro {
+ color: var(--muted);
+ margin-bottom: 22px;
+}
+/* Two columns: my information (left) and the form (right) */
+.contact-wrapper {
+ display: grid;
+ grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+ gap: 24px;
+ align-items: stretch;
+}
+/* Left card */
+.contact-info-card {
+ background: var(--gradient-dark);
+ background-size: 300% 300%;
+ animation: gradientMove 14s ease infinite;
+ color: white;
+ padding: 28px;
+ border-radius: 16px;
+}
+.contact-profile {
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ margin-bottom: 22px;
+}
+.contact-photo {
+ width: 96px;
+ height: 96px;
+ flex-shrink: 0;
+ object-fit: cover;
+ border-radius: 50%;
+ border: 5px solid transparent;
+ background: var(--gradient-ring) border-box;
+ background-size: 300% 300%;
+ animation: gradientMove 8s ease infinite;
+}
+.contact-profile h3 {
+ color: white;
+ font-size: 22px;
+}
+.contact-tagline {
+ color: var(--accent-light);
+ font-size: 14px;
+}
+.contact-list {
+ list-style: none;
+ display: flex;
+ flex-direction: column;
+ gap: 12px; }
+.contact-list li {
+ display: flex;
+ align-items: center;
+ gap: 14px;
+ padding: 12px 14px;
+ background: rgba(255,255,255,0.08);
+ border: 1px solid rgba(255,255,255,0.16);
+ border-radius: 12px;
+}
+.contact-icon {
+ width: 42px;
+ height: 42px;
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: var(--gradient-accent);
+ border-radius: 12px;
+ font-size: 20px;
+}
+.contact-list div {
+ min-width: 0;
+}
+.contact-list strong {
+ display: block;
+ color: var(--accent-light);
+ font-size: 13px;
+}
+.contact-list p {
+ color: white;
+ font-size: 14px;
+ overflow-wrap: anywhere;
+}
+/* Social links (2 x 2 buttons) */
+.social-links {
+ margin-top: 22px;
+}
+.social-links h4 {
+ color: white;
+ font-size: 16px;
+ margin-bottom: 12px;
+}
+.social-list {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 10px;
+}
+.social-link {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 9px;
+ min-height: 44px;
+ padding: 10px 14px;
+ background: rgba(255,255,255,0.12);
+ border: 1px solid rgba(255,255,255,0.25);
+ color: white;
+ border-radius: 25px;
+ text-decoration: none; font-size: 14px;
+ font-weight: bold;
+ transition: 0.3s;
+}
+.social-link svg {
+ width: 19px;
+ height: 19px;
+ fill: currentColor;
+}
+.social-link:hover {
+ background: var(--gradient-accent);
+ border-color: transparent;
+ color: var(--dark);
+ transform: translateY(-3px);
+}
+/* Right card: the form */
+.contact-form-box {
+ position: relative;
+ overflow: hidden;
+ padding: 30px 26px 26px;
+ background: var(--panel);
+ border-radius: 16px;
+}
+.contact-form-box::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 5px;
+ background: var(--gradient-line);
+ background-size: 300% 100%;
+ animation: gradientSlide 6s linear infinite;
+}
+.contact-form-box h3 {
+ color: var(--dark);
+ font-size: 21px;
+}
+.form-intro {
+ color: var(--muted);
+ font-size: 14px;
+ margin-bottom: 18px;
+}
+.form-row {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 16px;
+}
+.form-group {
+ display: flex;
+ flex-direction: column;
+ margin-bottom: 16px;
+ min-width: 0;
+}
+.form-group label {
+ color: var(--dark);
+ font-size: 14px;
+ font-weight: bold;
+ margin-bottom: 6px;
+} .form-group input,
+.form-group select,
+.form-group textarea {
+ width: 100%;
+ padding: 12px 14px;
+ border: 2px solid #d5dfeb;
+ border-radius: 10px;
+ background: white;
+ color: var(--text);
+ font-family: inherit;
+ font-size: 16px; /* 16px stops phones from zooming in */
+ transition: 0.3s;
+}
+.form-group textarea {
+ resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+ outline: 3px solid var(--accent);
+ outline-offset: 1px;
+ border-color: var(--accent);
+}
+/* The button gradient slides when you hover on it */
+.submit-button {
+ padding: 14px 32px;
+ border: none;
+  border-radius: 30px;
+ background: linear-gradient(120deg, var(--accent), var(--accent-light), var(--accent));
+ background-size: 200% 100%;
+ color: var(--dark);
+ font-size: 15px;
+ font-weight: bold;
+ cursor: pointer;
+ transition: 0.5s;
+}
+.submit-button:hover {
+ background-position: 100% 0;
+ transform: translateY(-3px);
+ box-shadow: 0 6px 16px rgba(16,36,62,0.2);
+}
+.form-note {
+ margin-top: 12px;
+ color: var(--muted);
+ font-size: 13px;
+}
+.form-message {
+ display: none;
+ margin-top: 12px;
+ color: var(--dark);
+ font-weight: bold;
+}
+/* IT Profile strip */
+.download-profile {
+ display: flex;
+ align-items: center;
+ gap: 18px;
+ margin-top: 24px;
+ padding: 20px 24px;
+ background: var(--accent-lightest);
+ border: 2px dashed var(--accent); border-radius: 16px;
+}
+.download-icon {
+ width: 52px;
+ height: 52px;
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: var(--gradient-accent);
+ border-radius: 14px;
+ font-size: 26px;
+}
+.download-info {
+ flex: 1;
+ min-width: 0;
+}
+.download-info h3 {
+ color: var(--dark);
+ font-size: 18px;
+ margin-bottom: 2px;
+}
+.download-info p {
+ color: var(--muted);
+ font-size: 14px;
+}
+.profile-actions {
+ flex-shrink: 0;
+}
+.view-profile-button {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 9px;
+ min-height: 46px;
+ padding: 12px 22px;
+ background: var(--dark);
+ color: white;
+ border-radius: 25px;
+ text-decoration: none;
+ font-size: 14px;
+ font-weight: bold;
+ white-space: nowrap;
+ transition: 0.3s;
+}
+.view-profile-button:hover {
+ background: var(--accent);
+ color: var(--dark);
+ transform: translateY(-3px);
+}
+.view-profile-button svg {
+ width: 19px;
+ height: 19px;
+ flex-shrink: 0;
+ fill: currentColor;
+}
+/* ============ 11. FOOTER AND BACK TO TOP ============ */
+footer { background: var(--gradient-dark);
+ background-size: 300% 300%;
+ animation: gradientMove 16s ease infinite;
+ color: white;
+ text-align: center;
+ padding: 0 15px 26px;
+ margin-top: 45px;
+}
+/* The moving line on top of the footer reaches the screen edges */
+.footer-bar {
+ margin: 0 -15px 20px;
+}
+/* A small star between two lines */
+.footer-divider {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 14px;
+ margin-bottom: 12px;
+ color: var(--accent);
+ font-size: 18px;
+}
+.footer-divider::before,
+.footer-divider::after {
+ content: "";
+ width: 60px;
+ height: 2px;
+ background: var(--gradient-line);
+ border-radius: 2px;
+}
+footer p {
+ font-size: 13px;
+ color: #d5dfeb;
+}
+footer .footer-name {
+ color: white;
+ font-size: 15px;
+ font-weight: bold;
+}
+footer .footer-note {
+ margin-top: 8px;
+ color: var(--accent-light);
+}
+.back-to-top {
+ position: fixed;
+ bottom: 25px;
+ right: 25px;
+ width: 48px;
+ height: 48px;
+ border: none;
+ border-radius: 50%;
+ background: var(--gradient-accent);
+ color: var(--dark);
+ font-size: 22px;
+ font-weight: bold;
+ cursor: pointer;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+ display: none;
+ z-index: 900;
+}
+.back-to-top:hover { background: var(--dark);
+ color: white;
+}
+/* ============ 12. TABLET AND PHONE SCREENS ============ */
+/* Tablets */
+@media (max-width: 900px) {
+ .contact-wrapper {
+ grid-template-columns: 1fr;
+ }
+ .achievement-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+}
+/* Large phones and small tablets */
+@media (max-width: 768px) {
+ /* A smaller header leaves more room for the page */
+ header {
+ padding: 8px 12px;
+ }
+ header h1 {
+ font-size: 19px;
+ }
+ header p {
+ font-size: 11px;
+ }
+ header p::before,
+ header p::after {
+ width: 18px;
+ margin: 0 7px;
+ }
+ nav {
+ gap: 3px;
+ padding: 6px 5px;
+ }
+ nav a {
+ padding: 8px 11px;
+ font-size: 12px;
+ }
+ main {
+ width: 92%;
+ margin: 28px auto;
+ }
+ .about-container {
+ padding: 30px 22px 22px;
+ }
+ .about-profile {
+ flex-direction: column;
+ text-align: center;
+ gap: 22px;
+ } .profile-image {
+ width: 210px;
+ height: 210px;
+ min-width: 210px;
+ }
+ .about-info h2 {
+ font-size: 25px;
+ }
+ /* Two columns of info cards on phones */
+ .info-grid {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 10px;
+ margin-top: 25px;
+ }
+ .info-card {
+ padding: 14px 10px;
+ min-height: 120px;
+ flex-direction: column;
+ text-align: center;
+ gap: 8px;
+ border-left: none;
+ border-bottom: 3px solid var(--accent);
+ }
+ .info-icon {
+ width: 40px;
+ height: 40px;
+ min-width: 40px;
+ font-size: 21px;
+ }
+ .info-card h3 {
+ font-size: 14px;
+ }
+ .info-card p {
+ font-size: 12px;
+ }
+ /* The last card (Interests) uses the full width */
+ .info-card:last-child {
+ grid-column: 1 / -1;
+ flex-direction: row;
+ text-align: left;
+ justify-content: center;
+ min-height: 85px;
+ }
+ .section-title {
+ font-size: 22px;
+ }
+ .content-card {
+ padding: 22px;
+ }
+ .skills-grid {
+ grid-template-columns: 1fr;
+ }
+ .learning-list {
+ columns: 1;
+ }
+ .toolkit-table th, .toolkit-table td {
+ padding: 10px 10px;
+ font-size: 13px;
+ }
+ .fun-facts-box {
+ padding: 28px 16px;
+ }
+ .fact-grid {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 12px;
+ }
+ .flip-card {
+ height: 180px;
+ }
+ .flip-back {
+ font-size: 14px;
+ }
+   .achievement-stats {
+ grid-template-columns: repeat(2, 1fr);
+ gap: 16px 0;
+ }
+ .stat:nth-child(2) {
+ border-right: none;
+ }
+ .contact-info-card {
+ padding: 22px;
+ }
+ .contact-form-box {
+ padding: 28px 20px 22px;
+ }
+ .form-row {
+ grid-template-columns: 1fr;
+ gap: 0;
+ }
+ .submit-button {
+ width: 100%;
+ }
+ .download-profile {
+ flex-direction: column;
+ text-align: center;
+ padding: 22px 18px;
+ }
+ .profile-actions {
+ width: 100%;
+ }
+ .view-profile-button {
+ width: 100%;
+ white-space: normal;
+ }
+}
+/* Phones */
+@media (max-width: 560px) { .achievement-grid {
+ grid-template-columns: 1fr;
+ }
+ .contact-profile {
+ flex-direction: column;
+ text-align: center;
+ }
+ .stat-number {
+ font-size: 28px;
+ }
+}
+/* Very small phones */
+@media (max-width: 380px) {
+ nav {
+ gap: 2px;
+ }
+ nav a {
+ padding: 7px 8px;
+ font-size: 11px;
+ }
+ .about-container {
+ padding: 28px 16px 18px;
+ }
+ .info-grid {
+ gap: 8px;
+ }
+ .info-card {
+ padding: 12px 6px;
+ }
+ .profile-image {
+ width: 180px;
+ height: 180px;
+ min-width: 180px;
+ }
+ .content-card {
+ padding: 18px 16px;
+ }
+ .fact-grid {
+ gap: 10px;
+ }
+ .flip-card {
+ height: 190px;
+ }
+ .flip-back {
+ font-size: 13px;
+ padding: 12px;
+ }
+ .social-list {
+ grid-template-columns: 1fr;
+ }
+}
+/* Phones turned sideways */ @media (max-height: 500px) and (orientation: landscape) {
+ .banner {
+ min-height: 300px;
+ }
+ .banner-content h2 {
+ font-size: 24px;
+ }
+ .banner-content p {
+ margin-bottom: 14px;
+ }
+}
+/* Stop the animations for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after {
+ animation: none !important;
+ transition: none !important;
+ }
+ html {
+ scroll-behavior: auto;
+ }
+}
+/* SKILL PERCENT LABELS */
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.skill-top h3 {
+  margin: 0;
+}
+
+.skill-percent {
+  font-weight: 700;
+  font-size: 14px;
+  color: #e7548a;
+}
